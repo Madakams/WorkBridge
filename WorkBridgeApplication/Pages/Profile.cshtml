@@ -1,0 +1,144 @@
+﻿@page
+@model ProfileModel
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-image: url('/images/profile.jpg');
+        background-size: cover;
+        background-position: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .profile-container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        margin: 40px auto;
+        border-radius: 15px;
+        max-width: 900px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .section {
+        margin-bottom: 30px;
+    }
+
+    h2, h3 {
+        color: #333;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    .edit-button {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        margin-top: 20px;
+    }
+
+        .edit-button:hover {
+            background-color: #0056b3;
+        }
+</style>
+
+<div class="profile-container">
+    <h2>👤 My Profile</h2>
+
+    <div class="section">
+        <h3>Personal Details</h3>
+        <p><strong>Username:</strong> @Model.User.Username</p>
+        <p><strong>Full Name:</strong> @Model.User.FullName</p>
+        <p><strong>Email:</strong> @Model.User.Email</p>
+        <p><strong>Gender:</strong> @(string.IsNullOrEmpty(Model.User.Gender) ? "Not Provided" : Model.User.Gender)</p>
+        <p><strong>Education:</strong> @(string.IsNullOrEmpty(Model.User.Education) ? "Not Provided" : Model.User.Education)</p>
+        <p><strong>Experience:</strong> @(Model.User.IsFresher ? "0 years" : $"{Model.User.ExperienceInYears ?? 0} years")</p>
+        <p><strong>Phone:</strong> @(string.IsNullOrEmpty(Model.User.MobileNumber) ? "Not Provided" : Model.User.MobileNumber)</p>
+        <p><strong>Date of Birth:</strong> @(Model.User.DateOfBirth?.ToString("yyyy-MM-dd") ?? "Not Provided")</p>
+        <p><strong>Role:</strong> @Model.User.Role</p>
+    </div>
+
+    <div class="section">
+        <h3>📄 Resume</h3>
+        @if (!string.IsNullOrEmpty(Model.User.ResumeFileName))
+        {
+            <p>
+                <a href="/resumes/@Model.User.ResumeFileName" target="_blank">View / Download Resume</a>
+            </p>
+            <p><strong>Uploaded on:</strong> @Model.User.ResumeUploadedOn?.ToString("yyyy-MM-dd")</p>
+        }
+        else
+        {
+            <p>No resume uploaded yet.</p>
+        }
+    </div>
+
+    <div class="section">
+        <h3>📊 Job Applications</h3>
+        @if (Model.Applications != null && Model.Applications.Count > 0)
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Description</th>
+                        <th>Applied On</th>
+                        <th>Status</th> <!-- New Column -->
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var app in Model.Applications)
+                    {
+                        <tr>
+                            <td>@app.Job.Title</td>
+                            <td>@app.Job.Description</td>
+                            <td>@app.AppliedOn.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <span style="
+                        color: white;
+                        padding: 5px 10px;
+                        border-radius: 5px;
+                        background-color:@(
+                            app.Status == "Completed" ? "green" :
+                            app.Status == "Rejected" ? "red" :
+                            "orange")">
+                                    @app.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>You have not applied for any jobs yet.</p>
+        }
+    </div>
+
+    <div class="section">
+        <a href="/EditProfile" class="edit-button">✏️ Edit Personal Details</a>
+    </div>
+</div>

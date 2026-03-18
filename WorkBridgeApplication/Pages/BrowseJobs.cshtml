@@ -1,0 +1,103 @@
+﻿@page
+@model WorkBridgeApplication.Pages.BrowseJobsModel
+@{
+    ViewData["Title"] = "Available Jobs";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background: #f8f9fa;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .job-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .job-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #007bff;
+    }
+
+    .job-desc {
+        font-size: 0.9rem;
+        color: #555;
+        min-height: 40px;
+    }
+
+    .badge {
+        background: #17a2b8;
+        color: white;
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        border-radius: 8px;
+    }
+
+    .btn-apply {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .btn-apply:hover {
+            background: #218838;
+            color: white;
+        }
+
+    .deadline {
+        font-size: 0.85rem;
+        color: #dc3545;
+        margin-bottom: 5px;
+    }
+</style>
+
+<h2 class="text-center mt-4 mb-4">📌 Available Jobs</h2>
+
+<div class="container">
+    <div class="row justify-content-center">
+        @if (Model.Jobs != null && Model.Jobs.Count > 0)
+        {
+            @foreach (var job in Model.Jobs)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="job-card">
+                        <div class="job-title">@job.Title</div>
+                        <p class="badge mt-2">@job.Role</p>
+                        <p><strong>Experience:</strong> @job.YearsOfExperience years</p>
+                        <p><strong>Location:</strong> @job.Location</p>
+                        <p class="job-desc">
+                            @(job.Description?.Length > 80
+                                ? job.Description.Substring(0, 80) + "..."
+                                : job.Description)
+                        </p>
+                        <p class="deadline"><strong>Deadline:</strong> @job.Deadline.ToString("yyyy-MM-dd")</p>
+
+                        <a asp-page="/Jobs" asp-route-id="@job.Id" class="btn btn-primary mb-2">🔍 View Details</a>
+                        <a asp-page="/ApplyJob" asp-route-id="@job.Id" class="btn-apply">Apply Now</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-md-8 text-center">
+                <p>No jobs available at the moment. Please check back later!</p>
+            </div>
+        }
+    </div>
+</div>

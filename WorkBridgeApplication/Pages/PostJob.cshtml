@@ -1,0 +1,92 @@
+﻿@page
+@model WorkBridgeApplication.Pages.PostJobModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Post a Job";
+}
+
+<style>
+    body {
+        background: #f8f9fa;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+        background: #fff;
+        padding: 30px;
+        margin: 40px auto;
+        border-radius: 12px;
+        max-width: 600px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+    }
+
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+        button:hover {
+            background: #0056b3;
+        }
+</style>
+
+<div class="form-container">
+    <h2>Post a New Job</h2>
+
+    <form method="post">
+        <div>
+            <label>Job Title:</label>
+            <input type="text" asp-for="Job.Title" required />
+        </div>
+        <div>
+            <label>Location:</label>
+            <input type="text" asp-for="Job.Location" required />
+        </div>
+        <div>
+            <label>Role:</label>
+            <input type="text" asp-for="Job.Role" required />
+        </div>
+        <div>
+            <label>Years of Experience:</label>
+            <input type="number" asp-for="Job.YearsOfExperience" min="0" max="50" required />
+        </div>
+        <div>
+            <label>Description:</label>
+            <textarea asp-for="Job.Description" rows="4" required></textarea>
+        </div>
+        <div>
+            <label>Deadline:</label>
+            <input type="date" asp-for="Job.Deadline" required />
+        </div>
+        <div>
+            <button type="submit">Submit Job</button>
+        </div>
+    </form>
+</div>

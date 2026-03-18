@@ -1,0 +1,64 @@
+﻿@page
+@model WorkBridgeApplication.Pages.ContactUsModel
+@{
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+    <style>
+        body {
+            background-image: url('/images/ContactUs.jpg');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            margin: 5% auto;
+            width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            background-color: #17a2b8;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Contact Us</h2>
+
+        <form method="post">
+            <input asp-for="Name" class="form-control" placeholder="Your Name" />
+            <input asp-for="Email" class="form-control" placeholder="Your Email" type="email" />
+            <textarea asp-for="Message" class="form-control" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+
+            <p style="color:green;">@Model.ConfirmationMessage</p>
+        </form>
+    </div>
+</body>
+</html>

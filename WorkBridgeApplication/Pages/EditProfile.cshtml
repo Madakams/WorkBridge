@@ -1,0 +1,66 @@
+﻿@page
+@model WorkBridgeApplication.Pages.EditProfileModel
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card p-4 shadow-lg">
+        <h2 class="text-center mb-4"><i class="fas fa-user-edit"></i> Edit Your Profile</h2>
+
+        <form method="post">
+            <!-- ✅ Validation Summary -->
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input asp-for="User.FullName" class="form-control" />
+                <span asp-validation-for="User.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input asp-for="User.Email" class="form-control" />
+                <span asp-validation-for="User.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select asp-for="User.Gender" class="form-control">
+                    <option value="">-- Select --</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Education</label>
+                <input asp-for="User.Education" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Are you a Fresher?</label>
+                <input asp-for="User.IsFresher" type="checkbox" class="ml-2" />
+            </div>
+
+            <div class="form-group">
+                <label>Experience (Years)</label>
+                <input asp-for="User.ExperienceInYears" type="number" class="form-control" min="0" />
+                <span asp-validation-for="User.ExperienceInYears" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input asp-for="User.MobileNumber" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input asp-for="User.DateOfBirth" type="date" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

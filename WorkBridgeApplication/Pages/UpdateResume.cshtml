@@ -1,0 +1,89 @@
+﻿@page
+@model WorkBridgeApplication.Pages.UpdateResumeModel
+@{
+    ViewData["Title"] = "Update Resume";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-image: url('/images/updateresume.jpg');
+        background-size: cover;
+        background-position: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .update-container {
+        max-width: 600px;
+        margin: 80px auto;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+        .update-container h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+    .form-group {
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background-color: #f9f9f9;
+    }
+
+    .btn-submit {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+    .alert-success {
+        color: #27ae60;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="update-container">
+    <h2>Update Your Resume</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert-success">@Model.Message</div>
+    }
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="ResumeFile">Choose a new resume file (PDF/DOCX)</label>
+            <input type="file" name="ResumeFile" id="ResumeFile" required />
+        </div>
+        <button type="submit" class="btn-submit">Upload Resume</button>
+    </form>
+</div>

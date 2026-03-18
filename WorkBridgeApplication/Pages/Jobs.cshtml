@@ -1,0 +1,19 @@
+﻿@page "{id:int}"
+@model JobsModel
+@{
+    ViewData["Title"] = "Job Details";
+    Layout = "_Layout";
+}
+
+<h2>@Model.Job.Title</h2>
+<p><strong>Role:</strong> @Model.Job.Role</p>
+<p><strong>Experience Required:</strong> @Model.Job.YearsOfExperience years</p>
+<p><strong>Description:</strong> @Model.Job.Description</p>
+<p><strong>Location:</strong> @Model.Job.Location</p>
+<p><strong>PostedAt:</strong>@Model.Job.PostedAt</p>
+<p><strong>Deadline:</strong> @Model.Job.Deadline</p>
+
+<form method="post">
+    <input type="hidden" name="JobId" value="@Model.Job.Id" />
+    <button type="submit" asp-page-handler="Apply" class="btn btn-primary">Apply</button>
+</form>

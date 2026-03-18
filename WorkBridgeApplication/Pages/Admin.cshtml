@@ -1,0 +1,93 @@
+﻿@page
+@model WorkBridgeApplication.Pages.AdminModel
+@{
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-image: url('/images/cloud-background.jpg'); /* Replace with your desired background image */
+        background-size: cover;
+        background-position: center;
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .admin-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 80vh;
+    }
+
+    .welcome-box {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+        .welcome-box h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+    .action-buttons a {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #fff;
+        transition: background-color 0.3s ease;
+    }
+
+        .action-buttons a.post {
+            background-color: #007bff;
+        }
+
+            .action-buttons a.post:hover {
+                background-color: #0056b3;
+            }
+
+        .action-buttons a.view {
+            background-color: #28a745;
+        }
+
+            .action-buttons a.view:hover {
+                background-color: #1e7e34;
+            }
+
+    .logout-button {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        background-color: #dc3545;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .logout-button:hover {
+            background-color: #bd2130;
+        }
+</style>
+
+<a href="/Logout" class="logout-button">Logout</a>
+
+<div class="admin-container">
+    <div class="welcome-box">
+        <<h2>Welcome, @Model.AdminFullName!</h2>
+        <div class="action-buttons">
+            <a href="/PostJob" class="post">Post Job</a>
+            <a href="/ViewData" class="view">View Data</a>
+        </div>
+    </div>
+</div>

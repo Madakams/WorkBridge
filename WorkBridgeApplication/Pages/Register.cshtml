@@ -1,0 +1,121 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-image: url('/images/Register.jpg');
+        background-size: cover;
+        background-position: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 25px 30px;
+        margin: 5% auto;
+        width: 360px;
+        border-radius: 10px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 8px 10px;
+        margin-bottom: 12px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .btn {
+        background-color: #28a745;
+        color: white;
+        padding: 10px;
+        border: none;
+        width: 100%;
+        border-radius: 5px;
+        font-size: 15px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        font-size: 14px;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Register</h2>
+    <form method="post" enctype="multipart/form-data">
+        <label asp-for="FullName">Full Name:</label>
+        <input asp-for="FullName" placeholder="Full Name" class="form-control" />
+
+        <label asp-for="Username">Username:</label>
+        <input asp-for="Username" placeholder="Username" class="form-control" />
+
+        <label asp-for="Email">Email:</label>
+        <input asp-for="Email" placeholder="Email" type="email" class="form-control" />
+
+        <label asp-for="Password">Password:</label>
+        <input asp-for="Password" placeholder="Password" type="password" class="form-control" />
+
+        <label asp-for="Gender">Gender:</label>
+        <select asp-for="Gender" class="form-control">
+            <option value="">-- Select Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label asp-for="MobileNumber">Mobile Number:</label>
+        <input asp-for="MobileNumber" placeholder="Mobile Number" class="form-control" />
+
+        <label asp-for="Education">Education:</label>
+        <input asp-for="Education" placeholder="e.g. B.Tech, M.Sc" class="form-control" />
+
+        <label asp-for="IsFresher">Are you a Fresher?</label>
+        <select asp-for="IsFresher" class="form-control" id="isFresher">
+            <option value="">-- Select --</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+
+        <div id="experienceField">
+            <label asp-for="ExperienceInYears">Years of Experience:</label>
+            <input asp-for="ExperienceInYears" type="number" class="form-control" min="0" max="50" />
+        </div>
+
+        <label asp-for="DateOfBirth">Date of Birth:</label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+
+        <label asp-for="Resume">Upload Resume:</label>
+        <input asp-for="Resume" type="file" class="form-control" />
+
+        <button type="submit" class="btn">Register</button>
+        <p style="color:red;">@Model.Message</p>
+    </form>
+</div>
+
+<script>
+    const isFresherSelect = document.getElementById('isFresher');
+    const experienceDiv = document.getElementById('experienceField');
+
+    function toggleExperienceField() {
+        if (isFresherSelect.value === "true") {
+            experienceDiv.style.display = "none";
+        } else {
+            experienceDiv.style.display = "block";
+        }
+    }
+
+    isFresherSelect.addEventListener('change', toggleExperienceField);
+    window.onload = toggleExperienceField;
+</script>

@@ -1,0 +1,106 @@
+﻿@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-image: url('/images/Dashboard2.jpg');
+        background-size: cover;
+        background-position: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .dashboard-container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        margin: 5% auto;
+        width: 80%;
+        max-width: 800px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        text-align: center;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .btn-logout {
+        float: right;
+        margin-bottom: 10px;
+        background-color: #dc3545;
+        border: none;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .action-card {
+        background-color: #f8f9fa;
+        padding: 20px;
+        width: 200px;
+        margin: 10px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+        .action-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+    a {
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<!-- Logout Button -->
+<form method="post">
+    <button type="submit" asp-page-handler="Logout" class="btn-logout">Logout</button>
+</form>
+
+<!-- Dashboard Content -->
+<div class="dashboard-container">
+    <h2>Welcome, <span style="color:#007bff;">@Model.FullName</span>!</h2>
+
+    <div class="actions">
+        <div class="action-card">
+            <a href="/Profile">View My Profile</a>
+        </div>
+        <div class="action-card">
+            <a href="/UpdateResume">Update Resume</a>
+        </div>
+        <div class="action-card">
+            <a href="/BrowseJobs">Apply for a Job</a>
+        </div>
+    </div>
+</div>

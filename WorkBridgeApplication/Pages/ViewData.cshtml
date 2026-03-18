@@ -1,0 +1,199 @@
+﻿@page
+@model WorkBridgeApplication.Pages.ViewDataModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Admin - Data Overview";
+}
+
+<style>
+    .admin-container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        margin-top: 30px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px 10px;
+        text-align: center;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+    }
+
+    .nav-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+        .nav-tabs a {
+            padding: 10px 15px;
+            background: #f4f4f4;
+            margin: 0 5px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 5px;
+        }
+
+            .nav-tabs a.active {
+                background: #007bff;
+                color: #fff;
+            }
+
+    .tab-content {
+        display: none;
+    }
+
+        .tab-content.active {
+            display: block;
+        }
+</style>
+
+<div class="admin-container">
+    <h2>📊 Admin Data Overview</h2>
+
+    <div class="nav-tabs">
+        <a href="#" class="tab-link active" data-tab="jobs">Jobs</a>
+        <a href="#" class="tab-link" data-tab="users">Users</a>
+        <a href="#" class="tab-link" data-tab="applications">Applications</a>
+        <a href="#" class="tab-link" data-tab="contacts">Contact Messages</a>
+    </div>
+
+    <!-- Jobs Tab -->
+    <div id="jobs" class="tab-content active">
+        <h3>📌 Posted Jobs</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Experience</th>
+                    <th>Deadline</th>
+                    <th>Posted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var job in Model.Jobs)
+                {
+                    <tr>
+                        <td>@job.Title</td>
+                        <td>@job.Role</td>
+                        <td>@job.Location</td>
+                        <td>@job.YearsOfExperience Years</td>
+                        <td>@job.Deadline.ToShortDateString()</td>
+                        <td>@job.PostedAt.ToShortDateString()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Users Tab -->
+    <div id="users" class="tab-content">
+        <h3>👤 Registered Users</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Fresher/Exp</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td>@user.Username</td>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td>@user.MobileNumber</td>
+                        <td>@(user.IsFresher ? "Fresher" : user.ExperienceInYears + " Years")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Applications Tab -->
+    <div id="applications" class="tab-content">
+        <h3>📄 Job Applications</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Job Title</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var app in Model.JobApplications)
+                {
+                    <tr>
+                        <td>@app.User.FullName (@app.User.Email)</td>
+                        <td>@app.Job.Title</td>
+                        <td>@app.AppliedOn.ToShortDateString()</td>
+                        <td>@app.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="contacts" class="tab-content">
+    <h3>📩 Contact Messages</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var contact in Model.ContactMessages)
+            {
+                <tr>
+                    <td>@contact.Name</td>
+                    <td>@contact.Email</td>
+                    <td>@contact.Message</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".tab-link").forEach(tab => {
+            tab.addEventListener("click", function (e) {
+                e.preventDefault();
+                document.querySelectorAll(".tab-link").forEach(t => t.classList.remove("active"));
+                document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+                this.classList.add("active");
+                document.getElementById(this.dataset.tab).classList.add("active");
+            });
+        });
+    </script>
+}
